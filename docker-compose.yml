@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:latest
+    container_name: mdp-redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: mdp-rabbitmq
+    ports:
+      - "5672:5672"   # Port za komunikaciju sa servisima
+      - "15672:15672" # Port za Web GUI (username/pass: guest/guest)
